@@ -107,7 +107,7 @@ function home() {
       <div>
         <p class="kicker">Nuclear organization in space and time</p>
         <h1>Korea 4D Nucleome</h1>
-        <p>K4DN (Korea 4D Nucleome) is a group of Korean scientists interested in the nuclear organization in space and time.</p>
+        <p>K4DN (Korea 4D Nucleome, 4DN) is a group of Korean scientists interested in the nuclear organization in space and time.</p>
         <p class="actions"><a class="btn solid" href="#/conference/${latest.year}">${esc(latest.title)} Symposium</a><a class="btn" href="#/webinar">Webinars</a></p>
         <dl><div><dt>${ARCHIVE.length}</dt><dd>Symposia</dd></div><div><dt>${esc(first)}</dt><dd>Since</dd></div></dl>
       </div>
