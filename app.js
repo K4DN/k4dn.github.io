@@ -8,7 +8,7 @@ const byDate = a => [...a].sort((x, y) => String(y.date).localeCompare(String(x.
 const eventCard = e => `<a class="card" href="#/conference/${e.year}"><div class="meta">${esc(e.no)} symposium · ${esc(e.date)}</div><strong>${esc(e.title)}</strong><div class="meta">${esc(e.place)}</div></a>`;
 const notices = n => list(byDate(SITE.notices).slice(0, n), x => `<div class="card"><div class="meta">${esc(x.date)}</div><strong>${esc(x.title)}</strong><p>${esc(x.body)}</p></div>`, 'No notices yet.');
 
-const webinarCard = (w, full) => `<div class="card">${photoByName[nameKey(w.speaker)] ? `<img class="wphoto" src="${esc(photoByName[nameKey(w.speaker)])}" alt="${esc(w.speaker)}">` : ''}<div class="meta">${w.dateLabel ? esc(w.dateLabel) : `${esc(w.date)} ${esc(w.time)}`}</div><strong>${esc(w.title)}</strong><div>${esc(w.speaker)} <span class="meta">${esc(w.affiliation)}</span></div>${full && w.abstract?.trim() ? `<p class="abstract">${esc(w.abstract.trim())}</p>` : ''}${w.link ? link(w.link, 'Join') : ''} ${w.video ? link(w.video, 'Watch recording') : ''}</div>`;
+const webinarCard = (w, full) => `<div class="card">${photoByName[nameKey(w.speaker)] ? `<img class="wphoto" src="${esc(photoByName[nameKey(w.speaker)])}" alt="${esc(w.speaker)}">` : ''}<div class="meta">${w.dateLabel ? esc(w.dateLabel) : `${esc(w.date)} ${esc(w.time)}`}</div><strong>${esc(w.title)}</strong><div>${esc(w.speaker)} <span class="meta">${esc(w.affiliation)}</span></div>${siteLink(w.speaker)}${full && w.abstract?.trim() ? `<p class="abstract">${esc(w.abstract.trim())}</p>` : ''}${w.link ? link(w.link, 'Join') : ''} ${w.video ? link(w.video, 'Watch recording') : ''}</div>`;
 // 오늘(한국 시간) 이후의 웨비나만, 가까운 날짜부터
 const upcoming = () => {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
@@ -18,6 +18,14 @@ const upcoming = () => {
 // "이름 (소속)" 한 줄을 연자 카드로 바꿉니다
 const nameKey = n => n.toLowerCase().replace(/[^a-z]/g, '');
 const photoByName = Object.fromEntries(Object.entries(SITE.speakerPhotos).map(([n, f]) => [nameKey(n), f]));
+// 이름에 맞는 연구실(Lab website) 또는 소개(Profile) 버튼
+const linkKey = n => nameKey(n.replace(/^(Prof|Dr)\.\s*/, '').replace(/,.*$/, '').replace(/\(.*?\)/g, ''));
+const byLinkKey = o => Object.fromEntries(Object.entries(o || {}).map(([n, u]) => [linkKey(n), u]));
+const labByName = byLinkKey(SITE.labLinks), profileByName = byLinkKey(SITE.profileLinks);
+const siteLink = name => {
+  const lab = labByName[linkKey(name)], url = lab || profileByName[linkKey(name)];
+  return url ? `<a class="lab" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(name)} ${lab ? 'lab website' : 'profile'}">${lab ? 'Lab website' : 'Profile'} ↗</a>` : '';
+};
 const toCard = line => {
   const [, name, affiliation = ''] = line.match(/^(.*?)\s*(?:\((.*)\))?$/);
   return { name, affiliation, img: photoByName[nameKey(name)] };
@@ -27,7 +35,7 @@ function eventDetail(e, tab) {
   if (!e) return page('Conferences', '<div class="empty">Meeting not found.</div>');
   const lines = a => a.map(x => `<p>${esc(x).replace(/https?:\/\/[^\s)]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>`).join('');
   const names = a => `<ul class="cols">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  const people = a => `<div class="people">${a.map(c => `<div>${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<i>${esc(c.name.split(/[ -]/).map(w => w[0]).join('').slice(0, 3))}</i>`}<strong>${esc(c.name)}</strong><span>${esc(c.affiliation)}</span></div>`).join('')}</div>`;
+  const people = a => `<div class="people">${a.map(c => `<div>${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : `<i>${esc(c.name.split(/[ -]/).map(w => w[0]).join('').slice(0, 3))}</i>`}<strong>${esc(c.name)}</strong><span>${esc(c.affiliation)}</span>${siteLink(c.name)}</div>`).join('')}</div>`;
   // 2023 구글 사이트 형식: 세션별 색, 시간 열, 날짜별 큰 제목
   const program = lines => {
     let session = 0, color = 0;
@@ -137,7 +145,7 @@ function webinarPage() {
   const person = (n, year) => {
     const img = photoByName[nameKey(n)];
     const talk = SITE.webinarTalks[year]?.[n] || {};
-    return `<li>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<i>${esc(n.split(/[ -]/).map(w => w[0]).join('').slice(0, 3))}</i>`}<div><strong>${esc(n)}</strong>${talk.date ? `<small>${esc(talk.date)}</small>` : ''}${talk.title ? `<span>${esc(talk.title)}</span>` : ''}</div></li>`;
+    return `<li>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<i>${esc(n.split(/[ -]/).map(w => w[0]).join('').slice(0, 3))}</i>`}<div><strong>${esc(n)}</strong>${talk.date ? `<small>${esc(talk.date)}</small>` : ''}${talk.title ? `<span>${esc(talk.title)}</span>` : ''}${siteLink(n)}</div></li>`;
   };
   return `<div class="event webinar"><div class="banner"><h1>Scientific Webinar</h1><hr><p>Online · Open to all researchers and students</p></div>
     <section class="wrap">
