@@ -559,7 +559,7 @@ const ARCHIVE = [
   "speakers": [
    "Sun-Shin Cha (Ewha Womans University)",
    "Jinwook Choi (GIST)",
-   "Su-Jin Heo (University of Pennsylvania)",
+   "Su Chin Heo (University of Pennsylvania)",
    "Hyonchol Jang (National Cancer Center)",
    "Inkyung Jung (KAIST)",
    "Hajin Kim (UNIST)",
@@ -614,7 +614,7 @@ const ARCHIVE = [
    "12:00 - 13:00 Lunch",
    "Session III. Cell signaling and chromatin dynamics (Chair: Kyeong Kyu Kim, Sungkyunkwan University)",
    "13:00 - 13:25 Single-molecule view of protein dynamics rendering functional diversity on the 3D genome (Yoori Kim, DGIST)",
-   "13:25 - 13:50 Nuclear Mechanobiology for Muskuloskeletal Repairs (Su-Jin Heo, University of Pennsylvania)",
+   "13:25 - 13:50 Nuclear Mechanobiology for Muskuloskeletal Repairs (Su Chin Heo, University of Pennsylvania)",
    "13:50 - 14:15 Observation of Extended Chromatin Fibers by CRISPR Imaging (Hajin Kim, UNIST)",
    "14:15 - 14:30 Break",
    "14:30 - 14:55 Chemical Dynamics and Thermodynamics in living cells: Gene Expression, Signal Propagation, and Phase Separation (Jaeyoung Sung, Chung-Ang University)",

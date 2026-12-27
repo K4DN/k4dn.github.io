@@ -93,7 +93,7 @@ const SITE = {
       "Soonjoung Kim": { date: "2025-08-01 10:00", title: "Mechanism of DNA break processing in mouse meiosis" },
       "Kyuha Choi": { date: "2025-08-22 10:00", title: "Unlocking pericentromeric crossovers through the regulation of histone variant H2A.W" },
       "Jung-Woong Kim": { date: "2025-09-19 10:00", title: "More than a Nuclear Shell: B-type Lamins Orchestrate 3D Chromatin Positioning and Transcriptional Fidelity" },
-      "Su-Jin Heo": { date: "2025-10-20 10:00", title: "Nuclear Mechanobiology and Epigenetic Regulation in Musculoskeletal Regeneration" },
+      "Su Chin Heo": { date: "2025-10-20 10:00", title: "Nuclear Mechanobiology and Epigenetic Regulation in Musculoskeletal Regeneration" },
       "Changbong Hyeon": { date: "2025-11-21 10:00", title: "A polymer model to infer 3D chromosome structures and dynamics from Hi-C" },
       "Sunwoo Min": { date: "2026-01-16", title: "Chromatin Dynamics and DNA Damage Response in Maintaining Genome Integrity" },
       "Hyeji Cha": { date: "2026-02-20", title: "Nuclear structure and chromatin involvement during hematopoietic cell development" }
@@ -109,7 +109,7 @@ const SITE = {
   },
   webinarHistory: [
     { year: "2026", speakers: "Joon Kim, Tae Wan Kim, Song-Yi Lee, Yonghwan Kim, Minseong Kim, Wantae Kim" },
-    { year: "2025", speakers: "Chul-Hwan Lee, Ja Yil Lee, Soonjoung Kim, Ho-Sung Rhee, Kyuha Choi, Jung-Woong Kim, Su-Jin Heo, Changbong Hyeon, Sunwoo Min, Hyeji Cha" },
+    { year: "2025", speakers: "Chul-Hwan Lee, Ja Yil Lee, Soonjoung Kim, Ho-Sung Rhee, Kyuha Choi, Jung-Woong Kim, Su Chin Heo, Changbong Hyeon, Sunwoo Min, Hyeji Cha" },
     { year: "2024", speakers: "Kyung Kyu Kim, Pil Joon Seo, Kyung Lock Kim, Jae Cheol Lee, Taekjip Ha, Hun-Goo Lee, Kyung-Tae Kim, Inwha Baek" },
     { year: "2023", speakers: "Taejoon Kwon, Jae Won Yun, Soohwan Oh, Tae-Kyung Kim, Ji Hun Kim, Ji-Min Lee" },
     { year: "2022", speakers: "Dong-Sung Lee, Seung-Woo Cho, Chul-Hwan Lee, Do-Hwan Lim, Minhee Park, Hanseul Yang" },
@@ -118,6 +118,13 @@ const SITE = {
   // 연자 사진: "이름": "파일 위치" (없으면 이니셜로 표시)
   // 연자의 연구실 홈페이지. "이름": "주소" 한 줄을 넣으면 그분이 나오는 곳마다 버튼이 생깁니다.
   labLinks: {
+    "Joon Kim": "https://sites.google.com/site/kaistjkimlab",
+    "Seung-Kyoon Kim": "https://sites.google.com/view/cnu-epigeneticslab/professor",
+    "Kyung Hyun Yoo": "https://sites.google.com/sookmyung.ac.kr/lbg",
+    "Sun Kim": "https://bhi-kimlab.github.io/",
+    "Wei Xie": "http://xielab.org.cn/",
+    "Song-Yi Lee": "https://scholar.dgist.ac.kr/handle/20.500.11750/58112",
+    "Hanseul Yang": "https://hyang881.wixsite.com/yanglab",
     "Inkyung Jung": "https://sites.google.com/view/junglab-kaist",
     "Sangsu Bae": "https://sites.google.com/view/baelab",
     "Jinhyuk Bhin": "https://cgi.yonsei.ac.kr",
@@ -125,7 +132,6 @@ const SITE = {
     "Younghoon Kee": "https://sites.google.com/view/dgist-gilab",
     "Anny Xiaobo Zhou": "https://med.virginia.edu/zhou-lab/",
     "Su Chin Heo": "https://www.med.upenn.edu/orl/heolab/",
-    "Su-Jin Heo": "https://www.med.upenn.edu/orl/heolab/",
     "Song Li": "https://li-lab.seas.ucla.edu/",
     "Vivek B. Shenoy": "https://shenoy.engineering.upenn.edu/",
     "Yekaterina Miroshnikova": "https://www.mpi-muenster.mpg.de/researchgroups/miroshnikova",
@@ -154,6 +160,12 @@ const SITE = {
 
   // 연구실 홈페이지 대신 소속 기관의 교수 소개 페이지를 쓰는 경우
   profileLinks: {
+    "Tae Wan Kim": "https://scholar.dgist.ac.kr/researcher/b7cde4b1-910e-424d-951b-47f46e1c7001",
+    "Yoori Kim": "https://scholar.dgist.ac.kr/researcher-profile?ep=4202",
+    "Choongman Lee": "https://pols-yonsei.notion.site/Professional-Profile-278397e464f780bdb140e9386c64a67f",
+    "Danny Leung": "https://life-sci.hkust.edu.hk/team/danny-chi-yeu-leung/",
+    "Dong Xing": "https://biopic.pku.edu.cn/en/researchteam/108bdswyxqycxzxywgb511479.htm",
+    "Minji Kim": "https://medschool.umich.edu/profile/10026/minji-kim",
     "Jaeyoung Sung": "https://www.gcsc.cau.ac.kr/people/center-director",
     "Jun Kim": "https://cbb.cnu.ac.kr/graduate/division/Jun.do",
     "Yu Li": "https://www.cse.cuhk.edu.hk/people/faculty/yu-li/",
@@ -225,7 +237,6 @@ const SITE = {
     "Bogdan Bintu": "images/speakers/bogdanbintu.jpg",
     "Dong Xing": "images/speakers/dongxing.jpg",
     "Danny Leung": "images/speakers/dannyleung.jpg",
-    "Su-Jin Heo": "images/speakers/sujinheo.jpg",
     "Ji Hun Kim": "images/speakers/jihunkim.jpg",
     "Yoori Kim": "images/speakers/yoorikim.jpg",
     "Youngjo Kim": "images/speakers/youngjokim.jpg",
